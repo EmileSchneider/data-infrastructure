@@ -1,0 +1,21 @@
+[project]
+name = "datagatherer"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "dbnomics>=1.2.7",
+    "fredapi>=0.5.2",
+    "httpx>=0.29.0",
+    "pandas>=3.1.2",
+    "pydantic>=2.14.4",
+    "pyodbc>=5.5.0",
+    "python-dotenv>=1.2.4",
+    "typer>=0.29.3",
+    "yfinance>=1.8.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+    "ty>=1.2.0",
+]
