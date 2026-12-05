@@ -17,8 +17,12 @@ app.add_typer(macro_app, name="macro")
 
 
 @app.command("add")
-def insert_and_populate(ticker: str, name: str):
-    symbol = repository.Symbol(ticker=ticker, name=name)
+def insert_and_populate(
+    ticker: str,
+    name: str,
+    asset_class: str = typer.Option("Equity", "--asset-class", "-a"),
+):
+    symbol = repository.Symbol(ticker=ticker, name=name, asset_class=asset_class)
 
     repository.insert_new_symbol(symbol)
     history = get_daily_history(ticker)

@@ -10,13 +10,14 @@ from database_connection import get_connection
 class Symbol(BaseModel):
     ticker: str
     name: str
+    asset_class: str = "Equity"
 
 
 def get_all_symbols():
     with closing(get_connection()) as connection:
         with closing(connection.cursor()) as cursor:
-            cursor.execute("SELECT [Ticker], [Name] FROM [dbo].[Instruments];")
-            return [Symbol(ticker=s[0], name=s[1]) for s in cursor.fetchall()]
+            cursor.execute("SELECT [Ticker], [Name], [AssetClass] FROM [dbo].[Instruments];")
+            return [Symbol(ticker=s[0], name=s[1], asset_class=s[2]) for s in cursor.fetchall()]
 
 
 class LatestEntry(BaseModel):
@@ -265,9 +266,13 @@ def insert_new_symbol(symbol: Symbol):
                     from dbo.Instruments
                     where Ticker = ?
                 )
-                insert into dbo.Instruments (Ticker, Name)
-                values (?, ?)
-            """, symbol.ticker, symbol.ticker, symbol.name)
+                    insert into dbo.Instruments (Ticker, Name, AssetClass)
+                    values (?, ?, ?)
+                else
+                    update dbo.Instruments
+                    set Name = ?, AssetClass = ?
+                    where Ticker = ?
+            """, symbol.ticker, symbol.ticker, symbol.name, symbol.asset_class, symbol.name, symbol.asset_class, symbol.ticker)
 
             connection.commit()
 
