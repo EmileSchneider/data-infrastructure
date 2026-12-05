@@ -1,5 +1,0 @@
-[tool.ty.environment]
-python-version = "3.13"
-
-[tool.ruff.lint]
-select = ["E", "F", "I", "UP" ]

@@ -19,3 +19,9 @@ dev = [
     "ruff>=0.17.6",
     "ty>=1.2.0",
 ]
+
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP" ]
